@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: isKo ? "Tashan 촉각 센서" : "Tashan Tactile Sensor",
     description: isKo
-      ? "힘·압력·근접·마찰·재질까지 감지하는 차세대 멀티모달 촉각 센서. NVIDIA Isaac Sim 공식 등록 파트너."
-      : "Next-generation multi-modal tactile sensor detecting force, pressure, proximity, friction, and material. Official NVIDIA Isaac Sim partner.",
+      ? "타싼(Tashan) 정전용량식(Capacitive) 촉각 센서. 접촉과 근접 정보를 감지하며, 모델별 사양과 제조사 매뉴얼을 제공합니다."
+      : "Tashan capacitive tactile sensors for contact and proximity sensing. Explore model-specific specifications and manufacturer manuals.",
   };
 }
 
@@ -43,8 +43,18 @@ export default async function TashanPage({ params }: PageProps) {
             </p>
             <p className="text-lg text-white/60 max-w-xl leading-relaxed mb-8">
               {isKo
-                ? "Tashan 촉각센서는 힘·압력·근접·마찰·재질 등의 정보를 정밀하게 감지해 로봇이 사람의 손처럼 섬세하게 물체를 인식하고 조작할 수 있도록 합니다."
-                : "Advanced tactile sensing technology goes beyond simple force detection — enabling a new dimension of robot senses that read touch, pressure, proximity, friction, and material changes. Robot hands that respond as delicately as human hands greatly expand precision in manufacturing, service, and medical robotics."}
+                ? "Tashan은 정전용량식(Capacitive) 촉각 센서입니다. 정전용량의 변화를 이용해 접촉·근접 정보를 감지하며, 로봇의 파지와 조작에 필요한 데이터를 제공합니다. 감지 항목과 성능은 모델별 사양을 확인해 주세요."
+                : "Tashan tactile sensors use capacitive sensing to detect contact and proximity, providing data for robotic grasping and manipulation. Available measurements and performance depend on the model."}
+            </p>
+            <p className="text-sm text-white/70 leading-relaxed mb-6">
+              {isKo
+                ? "TS-F-A2는 내부 카메라로 변형을 촬영하는 광학식이 아닌 정전용량 감지 방식입니다. "
+                : "The TS-F-A2 measures capacitance rather than imaging deformation with an internal camera. "}
+              <a href="/downloads/tashan/manuals/Tashan-TS-F-A2-Manual.pdf#page=3"
+                target="_blank" rel="noopener noreferrer"
+                className="underline underline-offset-4 hover:text-white">
+                {isKo ? "제조사 매뉴얼 2.1·2.2절 확인 ↗" : "See manufacturer manual, sections 2.1–2.2 ↗"}
+              </a>
             </p>
             <div className="flex flex-wrap gap-3">
               <a href="https://form.naver.com/response/WxUcn3MgR1ouvktOE4JwYA"
