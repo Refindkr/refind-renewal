@@ -112,13 +112,13 @@ export default async function HYBRIDEXPage({ params }: PageProps) {
               </Link>
             </div>
           </div>
-          <div className="relative h-72 md:h-96">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-white/10 bg-black">
             {/* 제품이 검정색이라 어두운 배경에서 잘 안 보여서, 뒤에 은은한 밝은 백드롭을 깔아 대비를 줌 */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <div className="w-[85%] h-[85%] rounded-full bg-white/10 blur-3xl" />
             </div>
-            <Image src="/products/robot-support/hybridex/hybridex-1.png" alt="HYBRIDEX" fill
-              className="object-contain drop-shadow-2xl" sizes="(max-width: 768px) 100vw, 50vw" />
+            <Image src="/products/robot-support/hybridex/hero-20261202.webp" alt="HYBRIDEX" fill
+              priority className="object-contain" sizes="(max-width: 768px) 100vw, 50vw" />
           </div>
         </div>
       </section>
@@ -140,34 +140,45 @@ export default async function HYBRIDEXPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Gallery */}
+      {/* Product structure and mounting examples */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <p className="text-xs font-bold tracking-[3px] text-[#E1251B] uppercase mb-10">
-            {isKo ? "제품 구성" : "Product Composition"}
-          </p>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-gray-100 overflow-hidden bg-gray-50">
-              <div className="relative h-72">
-                <Image src="/products/robot-support/hybridex/hybridex-2.jpg" alt={isKo ? "상지 보조기 착용 모습" : "Arm support in use"} fill
-                  className="object-contain p-6" sizes="(max-width: 768px) 100vw, 50vw" />
-              </div>
-              <div className="px-6 py-4 border-t border-gray-100">
-                <h3 className="text-sm font-bold text-gray-900 mb-1">{isKo ? "상지 보조기 (Arm Support)" : "Arm Support"}</h3>
-                <p className="text-xs text-gray-500">{isKo ? "기계식 지지대로 팔의 무게를 지탱하고 근력을 보조합니다." : "A mechanical frame bears arm weight and assists muscle strength."}</p>
-              </div>
+          <p className="text-xs font-bold tracking-[3px] text-[#E1251B] uppercase mb-4">HYBRIDEX</p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-10">{isKo ? "제품 구조와 장착 구성" : "Product Structure and Mounting"}</h2>
+          <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-8 items-center mb-14">
+            <div className="relative aspect-square bg-gray-50 rounded-2xl overflow-hidden border border-gray-100">
+              <Image src="/products/robot-support/hybridex/product-20261202.webp" alt={isKo ? "HYBRIDEX 팔 지지부와 장착 클램프" : "HYBRIDEX arm support and mounting clamp"} fill className="object-contain p-6" sizes="(max-width: 768px) 100vw, 40vw" />
             </div>
-            <div className="rounded-2xl border border-gray-100 overflow-hidden bg-gray-50">
-              <div className="relative h-72">
-                <Image src="/products/robot-support/hybridex/hybridex-3.jpg" alt={isKo ? "로봇 의수" : "Robot hand"} fill
-                  className="object-contain p-6" sizes="(max-width: 768px) 100vw, 50vw" />
-              </div>
-              <div className="px-6 py-4 border-t border-gray-100">
-                <h3 className="text-sm font-bold text-gray-900 mb-1">{isKo ? "로봇 의수 (Hand)" : "Robot Hand"}</h3>
-                <p className="text-xs text-gray-500">{isKo ? "정교한 손가락 움직임으로 물건 집기, 타이핑 등을 구현합니다." : "Precise finger movements enable grasping objects, typing, and more."}</p>
-              </div>
+            <div className="md:px-8">
+              <h3 className="text-2xl font-bold mb-5">{isKo ? "팔을 받치는 지지부부터 장착부까지" : "From Arm Support to Mounting Hardware"}</h3>
+              <p className="text-base text-gray-600 leading-8">{isKo ? "팔을 올려놓는 지지부와 연결 프레임, 하단 장착부를 확인할 수 있습니다. 설치할 공간과 사용 자세에 맞춰 장착 구성을 검토합니다." : "View the arm cradle, connecting frame and lower mounting hardware. Review the mounting configuration for the intended space and user posture."}</p>
             </div>
           </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {[
+              { image: "table", title: isKo ? "테이블 장착 예시" : "Table-Mounted Example", desc: isKo ? "테이블 가장자리에 고정한 상태의 팔 지지부와 로봇손 배치입니다." : "Arm support and robotic hand positioned with a table-edge mount." },
+              { image: "walker", title: isKo ? "보행 보조기 결합 예시" : "Walking Aid Integration Example", desc: isKo ? "보행 보조기 프레임과 결합한 상지 보조 구성입니다." : "An upper-limb support configuration integrated with a walking aid frame." },
+            ].map((item) => (
+              <figure key={item.image} className="overflow-hidden rounded-2xl border border-gray-100 bg-gray-50">
+                <div className="relative aspect-[4/3]">
+                  <Image src={`/products/robot-support/hybridex/${item.image}-20261202.webp`} alt={item.title} fill className="object-contain" sizes="(max-width: 768px) 100vw, 50vw" />
+                </div>
+                <figcaption className="p-6 bg-white border-t border-gray-100">
+                  <h3 className="text-lg font-bold mb-2">{item.title}</h3>
+                  <p className="text-sm text-gray-500 leading-7">{item.desc}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <figure className="mt-8 grid md:grid-cols-2 gap-6 items-center rounded-2xl border border-gray-100 overflow-hidden">
+            <div className="relative aspect-square bg-white">
+              <Image src="/products/robot-support/hybridex/walker_product-20261202.webp" alt={isKo ? "HYBRIDEX 보행 보조기 결합 구성 전체" : "Full HYBRIDEX walking aid configuration"} fill className="object-contain p-6" sizes="(max-width: 768px) 100vw, 50vw" />
+            </div>
+            <figcaption className="p-6 md:p-10">
+              <h3 className="text-2xl font-bold mb-5">{isKo ? "결합 구성을 한눈에" : "A Closer Look at the Integrated Setup"}</h3>
+              <p className="text-base text-gray-600 leading-8">{isKo ? "보행 보조기와 팔 지지부, 로봇손의 배치를 확인할 수 있습니다. 사진 속 장비의 포함 범위와 장착 조건은 도입 상담 시 확인해 주세요." : "See the layout of the walking aid, arm support and robotic hand. Confirm included equipment and mounting requirements during consultation."}</p>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

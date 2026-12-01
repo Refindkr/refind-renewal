@@ -62,7 +62,7 @@ export default async function BodyEnhancementPage({ params }: PageProps) {
           tagline: isKo
             ? "장애 및 노화로 인한 신체 기능 저하를 보완하는 웨어러블 로봇 보조기. HYBRIDEX, STEP BOOSTER."
             : "Wearable robot support devices that supplement physical function loss due to disability or aging. HYBRIDEX and STEP BOOSTER.",
-          image: "/products/robot-support/hybridex/hybridex-1.png",
+          image: "/products/robot-support/hybridex/hero-20261202.webp",
           tags: isKo ? ["재활", "웨어러블"] : ["Rehabilitation", "Wearable"],
         },
       ]}
