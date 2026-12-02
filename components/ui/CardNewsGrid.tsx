@@ -16,10 +16,11 @@ interface CardNewsItem {
 interface Props {
   initialCards: CardNewsItem[];
   initialHasMore: boolean;
+  initialSkip?: number;
   isKo: boolean;
 }
 
-export default function CardNewsGrid({ initialCards, initialHasMore, isKo }: Props) {
+export default function CardNewsGrid({ initialCards, initialHasMore, initialSkip = 0, isKo }: Props) {
   const [cards, setCards] = useState(initialCards);
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [loading, setLoading] = useState(false);
@@ -27,7 +28,7 @@ export default function CardNewsGrid({ initialCards, initialHasMore, isKo }: Pro
   async function loadMore() {
     setLoading(true);
     try {
-      const res = await fetch(`/api/card-news?skip=${cards.length}`);
+      const res = await fetch(`/api/card-news?skip=${initialSkip + cards.length}`);
       const data = await res.json();
       setCards((prev) => [...prev, ...data.cards]);
       setHasMore(data.hasMore);

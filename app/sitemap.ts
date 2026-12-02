@@ -1,7 +1,9 @@
 import { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 
-const BASE_URL = process.env.NEXTAUTH_URL || "https://products.refind.kr";
+const BASE_URL = "https://products.refind.kr";
+// Include database publications immediately, including posts created outside the admin UI.
+export const dynamic = "force-dynamic";
 const locales = ["ko", "en"];
 // 한국어(기본 언어)는 URL 접두사 없음, 영어는 /eng
 const localePrefix: Record<string, string> = { ko: "", en: "/eng" };
@@ -73,7 +75,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const page of staticPages) {
       entries.push({
         url: `${BASE_URL}${localePrefix[locale]}${page.path}`,
-        lastModified: new Date(),
         changeFrequency: page.changeFrequency as MetadataRoute.Sitemap[number]["changeFrequency"],
         priority: page.priority,
         alternates: {

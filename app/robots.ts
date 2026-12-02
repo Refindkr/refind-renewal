@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 
-const BASE_URL = process.env.NEXTAUTH_URL || "https://products.refind.kr";
+const BASE_URL = "https://products.refind.kr";
 
 export default function robots(): MetadataRoute.Robots {
   return {
