@@ -4,12 +4,13 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { unstable_cache } from "next/cache";
+
 import { prisma } from "@/lib/prisma";
 import SessionProvider from "@/components/SessionProvider";
 import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "@/components/layout/Footer";
+import AnalyticsClicks from "@/components/AnalyticsClicks";
 import "./globals.css";
 
 // 상대경로 이미지/링크를 절대 URL로 변환할 때 기준이 되는 주소 — 없으면 배포 환경에 따라
@@ -70,6 +71,13 @@ const organizationJsonLd = {
   },
 };
 
+export const revalidate = 300;
+export function generateStaticParams() { return routing.locales.map((locale) => ({ locale })); }
+const getTopBanner = unstable_cache(() => prisma.topBanner.findFirst({
+  where: { isActive: true, OR: [{ endsAt: null }, { endsAt: { gt: new Date() } }] },
+  orderBy: { createdAt: "desc" }, select: { message: true, href: true, endsAt: true },
+}), ["public-top-banner"], { revalidate: 60, tags: ["public-content"] });
+
 export default async function LocaleLayout({
   children,
   params,
@@ -85,12 +93,7 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages();
-  const session = await getServerSession(authOptions);
-  const banner = await prisma.topBanner.findFirst({
-    where: { isActive: true, OR: [{ endsAt: null }, { endsAt: { gt: new Date() } }] },
-    orderBy: { createdAt: "desc" },
-    select: { message: true, href: true, endsAt: true },
-  });
+  const banner = await getTopBanner();
 
   return (
     <html lang={locale}>
@@ -111,7 +114,8 @@ export default async function LocaleLayout({
         </Script>
       </head>
       <body className="bg-white text-gray-900 antialiased">
-        <SessionProvider session={session}>
+        <AnalyticsClicks />
+        <SessionProvider>
           <NextIntlClientProvider messages={messages}>
             <SiteHeader locale={locale} banner={banner} />
             <main className="min-h-screen">{children}</main>

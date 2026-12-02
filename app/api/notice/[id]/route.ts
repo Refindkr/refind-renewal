@@ -1,3 +1,4 @@
+import { revalidateTag, revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
@@ -61,6 +62,8 @@ export async function PUT(request: NextRequest, { params }: Params) {
       },
     });
 
+    revalidateTag("public-content");
+    revalidatePath("/sitemap.xml");
     return NextResponse.json(notice);
   } catch (error) {
     console.error(error);
@@ -79,6 +82,8 @@ export async function DELETE(_request: NextRequest, { params }: Params) {
     const { id } = await params;
     await prisma.notice.delete({ where: { id } });
 
+    revalidateTag("public-content");
+    revalidatePath("/sitemap.xml");
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error(error);

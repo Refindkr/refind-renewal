@@ -2,8 +2,8 @@ import { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 
 const BASE_URL = "https://products.refind.kr";
-// Include database publications immediately, including posts created outside the admin UI.
-export const dynamic = "force-dynamic";
+// Refresh database publications within five minutes without rebuilding on every crawler request.
+export const revalidate = 300;
 const locales = ["ko", "en"];
 // 한국어(기본 언어)는 URL 접두사 없음, 영어는 /eng
 const localePrefix: Record<string, string> = { ko: "", en: "/eng" };

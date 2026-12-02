@@ -7,9 +7,10 @@ import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import sanitizeHtml from "sanitize-html";
 import { stripHtml } from "@/lib/html";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import DeleteButton from "@/components/ui/DeleteButton";
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
+
+import PostAdminActions from "@/components/ui/PostAdminActions";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -37,16 +38,18 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
   allowedIframeHostnames: ["www.youtube.com", "www.youtube-nocookie.com"],
 };
 
-async function findPost(slug: string) {
+export const revalidate = 300;
+export function generateStaticParams() { return []; }
+const findPost = cache(unstable_cache(async (slug: string) => {
   const [notice, cardNews] = await Promise.all([
-    prisma.notice.findUnique({ where: { slug }, include: { author: true } }),
-    prisma.cardNews.findUnique({ where: { slug }, include: { author: true } }),
+    prisma.notice.findUnique({ where: { slug }, include: { author: { select: { name: true } } } }),
+    prisma.cardNews.findUnique({ where: { slug }, include: { author: { select: { name: true } } } }),
   ]);
 
   if (notice) return { type: "notice" as const, post: notice };
   if (cardNews) return { type: "cardNews" as const, post: cardNews };
   return null;
-}
+}, ["public-post"], { revalidate: 300, tags: ["public-content"] }));
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -81,13 +84,6 @@ export default async function FlatPostPage({ params }: PageProps) {
   const listHref = type === "notice" ? "/notice" : "/card-news";
   const listLabel = type === "notice" ? "공지사항 목록" : "카드뉴스 목록";
 
-  const session = await getServerSession(authOptions);
-  const isAdmin = (session?.user as { role?: string })?.role === "admin";
-  const editHref =
-    type === "notice"
-      ? `/admin/notice/${post.id}/edit`
-      : `/admin/card-news/${post.id}/edit`;
-  const apiPath = type === "notice" ? `/api/notice/${post.id}` : `/api/card-news/${post.id}`;
   const baseUrl = process.env.NEXTAUTH_URL || "https://products.refind.kr";
 
   // 구글 디스커버리/뉴스가 게시글임을 인식하도록 하는 구조화 데이터
@@ -142,22 +138,7 @@ export default async function FlatPostPage({ params }: PageProps) {
               </svg>
               {listLabel}
             </Link>
-            {isAdmin && (
-              <div className="flex items-center gap-2">
-                <Link
-                  href={editHref}
-                  className="inline-flex items-center text-sm font-medium text-primary-500 hover:text-primary-600 transition-colors border border-primary-200 rounded-full px-4 py-1.5"
-                >
-                  수정
-                </Link>
-                <DeleteButton
-                  apiPath={apiPath}
-                  confirmMessage={`"${post.title}"을 삭제하시겠습니까? 되돌릴 수 없습니다.`}
-                  redirectTo={listHref}
-                  className="inline-flex items-center text-sm font-medium text-gray-400 hover:text-red-500 transition-colors border border-gray-200 rounded-full px-4 py-1.5"
-                />
-              </div>
-            )}
+            <PostAdminActions type={type} id={post.id} title={post.title} listHref={listHref} />
           </div>
 
           {post.thumbnail && (
@@ -173,6 +154,7 @@ export default async function FlatPostPage({ params }: PageProps) {
           )}
 
           <div
+            data-analytics-article-body
             className="prose prose-sm sm:prose-base max-w-none text-gray-700"
             dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content, SANITIZE_OPTIONS) }}
           />

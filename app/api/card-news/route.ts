@@ -1,3 +1,4 @@
+import { revalidateTag, revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
@@ -61,6 +62,8 @@ export async function POST(request: NextRequest) {
       data: { slug, title, content, thumbnail: thumbnail || null, authorId: userId },
     });
 
+    revalidateTag("public-content");
+    revalidatePath("/sitemap.xml");
     return NextResponse.json(cardNews, { status: 201 });
   } catch (error) {
     console.error(error);
