@@ -1,3 +1,4 @@
+import { getCardNewsList } from "@/lib/cardNewsList";
 import { revalidateTag, revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
@@ -5,23 +6,13 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { isReservedSlug, isValidSlugFormat } from "@/lib/reservedSlugs";
 
-const PAGE_SIZE = 9;
-
 export async function GET(request: NextRequest) {
-  const skip = Number(request.nextUrl.searchParams.get("skip")) || 0;
-  const take = PAGE_SIZE;
-
-  const [cardNews, total] = await Promise.all([
-    prisma.cardNews.findMany({
-      orderBy: { createdAt: "desc" },
-      skip,
-      take,
-      select: { id: true, slug: true, title: true, thumbnail: true, content: true, createdAt: true },
-    }),
-    prisma.cardNews.count(),
-  ]);
-
-  return NextResponse.json({ cards: cardNews, hasMore: skip + cardNews.length < total });
+  const skip = Number(request.nextUrl.searchParams.get("skip") ?? 0);
+  if (!Number.isSafeInteger(skip) || skip < 0 || skip > 100000) {
+    return NextResponse.json({ error: "Invalid offset" }, { status: 400 });
+  }
+  const { cards, hasMore } = await getCardNewsList(skip);
+  return NextResponse.json({ cards, hasMore });
 }
 
 export async function POST(request: NextRequest) {

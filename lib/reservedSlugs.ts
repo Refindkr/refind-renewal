@@ -3,6 +3,7 @@
 export const RESERVED_ROOT_SEGMENTS = new Set([
   "about",
   "products",
+  "experience",
   "inquiry",
   "notice",
   "card-news",

@@ -120,7 +120,7 @@ export default function Navbar({ locale }: NavbarProps) {
   const experienceItems = [
     { label: drawMeBotLabel, desc: isKo ? "로봇이 그려주는 캐리커처 체험" : "Robot caricature experiences", href: DRAW_ME_BOT_URL, external: true },
     { label: isKo ? "로봇 코딩교육" : "Robot Coding Education", desc: isKo ? "로봇과 함께 배우는 코딩" : "Learn coding with robots" },
-    { label: isKo ? "로봇개 퍼포먼스" : "Robot Dog Performance", desc: isKo ? "행사·공연·체험 프로그램" : "Events, performances and experiences" },
+    { label: isKo ? "로봇개 퍼포먼스" : "Robot Dog Performance", desc: isKo ? "행사·공연·체험 프로그램" : "Events, performances and experiences", href: "/experience/robot-dog" },
   ];
   const assistanceItems = [
     { label: isKo ? "하이브리덱스" : "HYBRIDEX", desc: "HYBRIDEX", href: "/products/robot-support/hybridex" },

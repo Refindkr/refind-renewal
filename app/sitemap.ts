@@ -12,6 +12,7 @@ const localePrefix: Record<string, string> = { ko: "", en: "/eng" };
 const staticPages = [
   { path: "", priority: 1.0, changeFrequency: "weekly" },
   { path: "/about", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/experience/robot-dog", priority: 0.8, changeFrequency: "monthly" },
   { path: "/notice", priority: 0.6, changeFrequency: "weekly" },
   { path: "/card-news", priority: 0.7, changeFrequency: "weekly" },
   // 제품 카테고리

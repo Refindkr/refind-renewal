@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
-import { stripHtml } from "@/lib/html";
+
 
 interface CardNewsItem {
   id: string;
   slug: string;
   title: string;
   thumbnail: string | null;
-  content: string;
+  excerpt: string;
   createdAt: string;
 }
 
@@ -29,6 +29,7 @@ export default function CardNewsGrid({ initialCards, initialHasMore, initialSkip
     setLoading(true);
     try {
       const res = await fetch(`/api/card-news?skip=${initialSkip + cards.length}`);
+      if (!res.ok) throw new Error("Card news request failed");
       const data = await res.json();
       setCards((prev) => [...prev, ...data.cards]);
       setHasMore(data.hasMore);
@@ -60,7 +61,7 @@ export default function CardNewsGrid({ initialCards, initialHasMore, initialSkip
                 {new Date(card.createdAt).toLocaleDateString("ko-KR")}
               </p>
               <h3 className="text-sm font-semibold text-gray-900 mb-1 line-clamp-2">{card.title}</h3>
-              <p className="text-xs text-gray-500 line-clamp-2">{stripHtml(card.content)}</p>
+              <p className="text-xs text-gray-500 line-clamp-2">{card.excerpt}</p>
             </div>
           </Link>
         ))}

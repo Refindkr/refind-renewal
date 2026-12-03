@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { getCardNewsList } from "@/lib/cardNewsList";
 import CardNewsGrid from "@/components/ui/CardNewsGrid";
 
 const PAGE_SIZE = 9;
@@ -39,15 +39,7 @@ export default async function CardNewsPage({ params, searchParams }: PageProps) 
   const session = await getServerSession(authOptions);
   const isAdmin = (session?.user as { role?: string })?.role === "admin";
 
-  const [cards, total] = await Promise.all([
-    prisma.cardNews.findMany({
-      orderBy: { createdAt: "desc" },
-      take: PAGE_SIZE,
-      skip,
-      select: { id: true, slug: true, title: true, thumbnail: true, content: true, createdAt: true },
-    }),
-    prisma.cardNews.count(),
-  ]);
+  const { cards, total, hasMore } = await getCardNewsList(skip);
 
   return (
     <div className="pt-16 min-h-screen bg-white">
@@ -91,8 +83,8 @@ export default async function CardNewsPage({ params, searchParams }: PageProps) 
             <CardNewsGrid
               key={page}
               initialSkip={skip}
-              initialCards={cards.map((c) => ({ ...c, createdAt: c.createdAt.toISOString() }))}
-              initialHasMore={total > skip + cards.length}
+              initialCards={cards}
+              initialHasMore={hasMore}
               isKo={isKo}
             />
           )}
