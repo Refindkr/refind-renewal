@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import DistributorCertificate from "@/components/ui/DistributorCertificate";
+import TashanLogo from "@/components/ui/TashanLogo";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -32,6 +33,7 @@ export default async function TashanPage({ params }: PageProps) {
         />
         <div className="relative max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
           <div>
+            <TashanLogo />
             <span className="inline-block text-xs font-bold tracking-[3px] text-[#E1251B] uppercase mb-4">
               Physical AI · Tactile Sensing
             </span>

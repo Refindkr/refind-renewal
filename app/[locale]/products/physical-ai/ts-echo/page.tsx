@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+import TashanLogo from "@/components/ui/TashanLogo";
 
 interface PageProps { params: Promise<{ locale: string }> }
 const path = "/products/physical-ai/ts-echo";
@@ -56,7 +57,8 @@ export default async function TSEchoPage({ params }: PageProps) {
           </nav>
           <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-14 items-center">
             <div>
-              <p className="text-xs font-semibold tracking-[0.2em] text-sky-300 mb-6">TASHAN · WEARABLE TACTILE SENSING</p>
+              <TashanLogo />
+              <p className="text-xs font-semibold tracking-[0.2em] text-sky-300 mb-6">WEARABLE TACTILE SENSING</p>
               <h1 className="text-6xl md:text-7xl font-extrabold tracking-tight">TS-ECHO</h1>
               <p className="mt-4 text-sm text-slate-400">{t("촉각 데이터 글러브 · 핑거 슬리브", "Tactile data capture · Finger sleeves")}</p>
               <h2 className="text-3xl md:text-4xl font-bold leading-snug mt-9 mb-6 break-keep">{t("손끝의 경험을,", "From human touch,")}<br /><span className="text-sky-300">{t("로봇을 위한 데이터로.", "to data for robots.")}</span></h2>
