@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ko = (await params).locale === "ko";
   const title = ko ? "매직독 로봇개 퍼포먼스 · 행사 시연과 포토타임" : "Magicdog Robot Dog Performance";
   const description = ko ? "전시·축제·기관 행사를 위한 리파인 로봇개 퍼포먼스. 동작 시연과 포토타임, 회차 구성과 현장 운영 조건을 상담하세요." : "Robot dog demonstrations and photo sessions for exhibitions, festivals and institutional events. Plan your program with REFIND.";
-  return { title, description, alternates: { canonical: `${ko ? "" : "/eng"}${assets}` }, openGraph: { title, description, images: [`${assets}/demo.webp`] } };
+  return { title, description, alternates: { canonical: `${ko ? "" : "/eng"}${assets}` }, openGraph: { title, description, images: [`${assets}/hero-product.webp`] } };
 }
 
 export default async function RobotDogPage({ params }: Props) {
@@ -31,9 +31,14 @@ export default async function RobotDogPage({ params }: Props) {
           <p className="mt-7 text-lg leading-8 text-gray-300 break-keep">{t("전시·축제·기관 행사에 로봇을 직접 만나는 시간을 더하세요. 동작 시연과 춤, 정지 상태의 포토타임을 행사 조건에 맞춰 구성합니다.", "Bring robot dog demonstrations, dance highlights and stationary photo sessions to your event. We plan the program around your venue and audience.")}</p>
           <div className="mt-9 flex flex-wrap gap-3"><a href={inquiry} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white text-gray-900 px-6 py-3 font-bold text-sm">{t("행사 운영 문의", "Plan your event")} ↗</a><a href="#program" className="rounded-full border border-white/30 px-6 py-3 text-sm">{t("프로그램 살펴보기", "Explore the program")} ↓</a></div>
         </div>
-        <figure><div className="relative aspect-[4/3] rounded-2xl overflow-hidden"><Image src={`${assets}/demo.webp`} alt={t("로보월드 현장에서 로봇개를 시연하는 리파인 운영자", "REFIND operator demonstrating a robot dog at Robot World")} fill priority className="object-cover" sizes="(max-width:1024px) 100vw, 50vw" /></div><figcaption className="mt-3 text-xs text-gray-400">{t("리파인 로보월드 현장 사진", "REFIND at Robot World")}</figcaption></figure>
+        <figure className="rounded-[2rem] bg-white p-5 md:p-8 shadow-2xl shadow-black/20"><div className="relative aspect-square overflow-hidden rounded-2xl"><Image src={`${assets}/hero-product.webp`} alt={t("매직독 로봇개 제품 이미지", "Magicdog robot dog product image")} fill priority className="object-contain scale-[1.02]" sizes="(max-width:1024px) 100vw, 50vw" /></div><figcaption className="border-t border-gray-100 pt-4 flex items-center justify-between text-xs tracking-widest text-gray-500"><span>MAGICDOG</span><a href="#demo" className="font-bold text-gray-900">{t("실제 움직임 보기", "Watch it move")} ↘</a></figcaption></figure>
       </div>
     </section>
+    <section id="demo" className="py-20 bg-gray-50 scroll-mt-28"><div className="max-w-7xl mx-auto px-6">
+      <div className="md:flex items-end justify-between gap-8 mb-9"><div><p className="text-xs font-bold tracking-widest text-primary-600 mb-4">WATCH MAGICDOG</p><h2 className="text-3xl md:text-4xl font-bold break-keep">{t("매직독의 움직임을 직접 확인하세요", "See Magicdog in motion")}</h2></div><p className="text-sm text-gray-500 mt-4 md:mt-0">{t("실제 시연 · 약 2분 30초 · 원본 소리 포함", "Actual demonstration · 2 min 30 sec · original audio")}</p></div>
+      <div className="overflow-hidden rounded-2xl bg-black shadow-lg"><video controls playsInline preload="none" poster={`${assets}/video-poster.webp`} aria-label={t("매직독 실제 동작 시연 영상", "Magicdog movement demonstration")} className="w-full aspect-video"><source src={`${assets}/performance.mp4`} type="video/mp4" /><a href={`${assets}/performance.mp4`}>{t("시연 영상 열기", "Open demonstration video")}</a></video></div>
+      <p className="mt-4 text-sm leading-7 text-gray-500">{t("동작명이 표시된 실제 시연 모음입니다. 행사에서 선보일 동작과 순서는 장소·운영 조건에 맞춰 협의합니다.", "A real demonstration compilation with Korean movement labels. Event movements and running order are agreed for the venue and operating conditions.")}</p>
+    </div></section>
     <section className="py-20 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
       <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl"><Image src={`${assets}/audience.webp`} alt={t("전시장에서 로봇개를 살펴보는 관람객", "Visitors observing a robot dog at an exhibition")} fill className="object-cover" sizes="(max-width:768px) 100vw, 50vw" /></figure>
       <div><p className="text-xs font-bold tracking-widest text-primary-600 mb-5">MEET THE ROBOT</p><h2 className="text-3xl md:text-4xl font-bold mb-6 break-keep">{t("움직임을 보고 함께 사진을 남기는 시간", "Watch the movement. Capture the moment.")}</h2><p className="text-gray-600 leading-8">{t("정해진 회차에 로봇이 등장해 볼거리를 만들고, 시연 후에는 참여자를 안내해 사진 촬영으로 이어갑니다. 사진은 기존 전시 현장 자료이며, 실제 동작과 운영 구성은 행사별로 협의합니다.", "Scheduled demonstrations draw attention, followed by guided photo sessions. These images show previous exhibition settings; movements and arrangements are agreed for each event.")}</p></div>
